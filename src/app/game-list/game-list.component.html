@@ -1,0 +1,37 @@
+<div class="main-container">
+  <header>
+  
+
+    <div class="search-container">
+      <input
+        type="text"
+        [(ngModel)]="rechercheText"
+        (input)="onSearch()"
+        placeholder="Rechercher un jeu (ex: Witcher, Mario...)"
+      >
+    </div>
+  </header>
+
+
+
+@for (game of game; track game.id) {
+  <div class="game-card" [routerLink]="['/game', game.id]" style="cursor: pointer;">
+  <div class="game-card">
+    <div class="card-image">
+      <img [src]="game.background_image" [alt]="game.name">
+    </div>
+    <div class="card-content">
+      <h3>{{ game.name }}</h3>
+      <div class="card-footer">
+        <span class="release-date">Sortie : {{ game.released }}</span>
+
+        @if (game.metacritic) {
+          <span class="metacritic">{{ game.metacritic }}</span>
+        }
+      </div>
+    </div>
+  </div>
+  </div>
+}
+
+

@@ -1,0 +1,40 @@
+@if (game) {
+  <div class="detail-container">
+    <div class="header-image" [style.background-image]="'url(' + game.background_image + ')'">
+      <div class="overlay">
+        <button routerLink="/" class="back-btn">← Retour à la liste</button>
+
+        <h1>{{ game.name }}</h1>
+          <button (click)="addToFavorites()" class="fav-btn">
+            ❤ Ajouter aux favoris
+          </button>
+      </div>
+    </div>
+
+
+    <div class="content">
+      <div class="info-grid">
+        <div class="info-item">
+          <strong>Note Metacritic :</strong>
+          <span class="score">{{ game.metacritic || 'N/A' }}</span>
+        </div>
+        <div class="info-item">
+          <strong>Date de sortie :</strong> {{ game.released }}
+        </div>
+        <div class="info-item">
+          <strong>Éditeurs :</strong>
+          @for (pub of game.publishers; track pub.id) { {{ pub.name }} }
+        </div>
+      </div>
+
+      <div class="description">
+        <h2>À propos</h2>
+        <p>{{ game.description_raw }}</p>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="loader">Chargement des détails...</div>
+
+
+}
